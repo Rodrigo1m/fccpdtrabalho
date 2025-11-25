@@ -1,0 +1,94 @@
+✅ README — Desafio 2: Volumes e Persistência com Docker
+🏆 Objetivo do Desafio
+
+Demonstrar o uso de volumes Docker para garantir que os dados de um banco sejam persistidos, mesmo após a remoção de containers.
+
+Este projeto usa:
+
+Banco de dados PostgreSQL
+
+Volume persistente pgdata_d2
+
+Script SQL inicial para criar tabela e inserir dados
+
+📌 Arquitetura da Solução
+┌──────────────┐
+│   Container   │
+│  PostgreSQL   │
+│   (db)        │
+└──────┬───────┘
+       │
+       │ Volume Persistente
+       ▼
+┌────────────────────────────┐
+│   Volume: pgdata_d2        │
+│   Armazena TUDO fora do    │
+│   container (dados reais). │
+└────────────────────────────┘
+
+
+O container pode ser destruído à vontade, mas os dados continuam intactos.
+
+O arquivo init.sql só roda na primeira inicialização do volume.
+
+📁 Conteúdo do Projeto
+desafio2/
+│── docker-compose.yml
+│── init.sql
+
+🧩 docker-compose.yml
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres-desafio2
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: empresa
+    volumes:
+      - pgdata_d2:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata_d2:
+
+🗃️ init.sql
+CREATE TABLE funcionarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100),
+    cargo VARCHAR(50)
+);
+
+INSERT INTO funcionarios (nome, cargo) VALUES
+('Ana Ribeiro', 'Gerente Financeiro'),
+('Carlos Lima', 'Engenheiro de Software'),
+('Fernanda Alves', 'Especialista DevOps');
+
+🚀 Como executar
+1️⃣ Subir o container com volume
+docker-compose up -d --build
+
+2️⃣ Verificar se a tabela foi criada
+docker exec -it postgres-desafio2 psql -U admin -d empresa -c "SELECT * FROM funcionarios;"
+
+3️⃣ Remover o container
+docker rm -f postgres-desafio2
+
+4️⃣ Subir novamente
+docker-compose up -d
+
+5️⃣ Comprovar persistência
+docker exec -it postgres-desafio2 psql -U admin -d empresa -c "SELECT * FROM funcionarios;"
+
+
+💾 Os dados continuam lá!
+Isso comprova o uso correto de volumes.
+
+📝 Resultados esperados
+
+Você verá os mesmos três funcionários mesmo após o container ser destruído e recriado.

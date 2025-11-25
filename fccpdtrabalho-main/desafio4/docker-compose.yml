@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  users-service:
+    build: ./users-service
+    container_name: users-service
+    ports:
+      - "6001:5000"
+    networks:
+      - micro_net
+
+  report-service:
+    build: ./report-service
+    container_name: report-service
+    depends_on:
+      - users-service
+    environment:
+      USERS_API_URL: http://users-service:5000/api/usuarios
+    ports:
+      - "6002:5000"
+    networks:
+      - micro_net
+
+networks:
+  micro_net:
+    driver: bridge
