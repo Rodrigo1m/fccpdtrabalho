@@ -1,6 +1,6 @@
-# 🧩 Desafio 1 — Containers em Rede (Versão 2 – Original)
+#  Desafio 1 — Containers em Rede (Versão 2 – Original)
 
-# 📌 1. Visão Geral do Projeto
+#  1. Visão Geral do Projeto
 
 O objetivo é mostrar como dois containers se comunicam entre si usando uma **rede Docker nomeada**.
 Nesta solução:
@@ -21,7 +21,7 @@ Nesta solução:
 
 ---
 
-# 🚀 3. Estrutura de Pastas
+#  3. Estrutura de Pastas
 
 ```
 desafio1-v2/
@@ -37,9 +37,9 @@ desafio1-v2/
 
 ---
 
-# 🧩 4. Código-Fonte
+#  4. Código-Fonte
 
-### 📁 `server/Dockerfile`
+###  `server/Dockerfile`
 
 ```dockerfile
 FROM nginx:alpine
@@ -70,7 +70,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ---
 
-### 📁 `monitor/Dockerfile`
+###  `monitor/Dockerfile`
 
 ```dockerfile
 FROM python:3.11-slim
@@ -86,7 +86,7 @@ CMD ["python", "monitor.py"]
 
 ---
 
-### 📄 `monitor/monitor.py`
+###  `monitor/monitor.py`
 
 ```python
 import time
@@ -109,7 +109,7 @@ while True:
 
 ---
 
-# 🌐 5. Criando a Rede Docker Personalizada
+#  5. Criando a Rede Docker Personalizada
 
 ```bash
 docker network create network-projeto1
@@ -135,7 +135,7 @@ docker build -t python-monitor .
 
 ---
 
-# ▶️ 7. Executando os Containers
+#  7. Executando os Containers
 
 ### Subir o servidor:
 
@@ -153,11 +153,11 @@ docker run -d --name monitor-cliente --network network-projeto1 python-monitor
 
 # 📡 8. Testar Comunicação
 
-### 1️⃣ Acesse o servidor no navegador:
+### 1️ Acesse o servidor no navegador:
 
 [http://localhost:8080](http://localhost:8080)
 
-### 2️⃣ Veja os logs da troca de mensagens:
+### 2️ Veja os logs da troca de mensagens:
 
 ```bash
 docker logs -f monitor-cliente
